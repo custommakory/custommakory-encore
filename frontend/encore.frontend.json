@@ -1,0 +1,18 @@
+{
+  "name": "frontend",
+  "lang": "typescript",
+  "build": {
+    "script": "build",
+    "output": "assets",
+    "install": false
+  }
+}
+
+
+
+
+
+
+
+
+
