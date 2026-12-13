@@ -1,0 +1,14 @@
+{
+  "name": "frontend",
+  "private": true,
+  "scripts": {
+    "build": "echo Static assets already in assets/"
+  }
+}
+
+
+
+
+
+
+
