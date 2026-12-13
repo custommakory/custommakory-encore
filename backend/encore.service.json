@@ -1,1 +1,18 @@
-{"name":"backend","lang":"typescript","entry":"src/index.ts","api":{"specs":[{"type":"http","prefix":"/"}],"expose":[{"gateway":"api","path":"/api/{*path}"}]}}
+{
+  "name": "backend",
+  "lang": "typescript",
+  "entry": "src/index.ts",
+  "api": {
+    "specs": [{ "name": "api", "type": "http", "prefix": "/api" }],
+    "expose": [{ "gateway": "api", "path": "/api/{*path}" }]
+  }
+}
+
+
+
+
+
+
+
+
+
