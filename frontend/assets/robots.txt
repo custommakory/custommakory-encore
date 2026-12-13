@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://staging-custommakory-9yh2.encr.app/sitemap.xml
