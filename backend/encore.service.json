@@ -1,0 +1,1 @@
+{"name":"backend","lang":"typescript","entry":"src/index.ts","api":{"specs":[{"type":"http","prefix":"/"}],"expose":[{"gateway":"api","path":"/api/{*path}"}]}}
