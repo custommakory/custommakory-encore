@@ -1,0 +1,29 @@
+name: Migrate to Encore v2 backend
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add backend service and gateway
+        run: |
+          set -e
+          mkdir -p backend/src
+          printf '%s' '{"name":"backend","lang":"typescript","entry":"src/index.ts","api":{"specs":[{"type":"http","prefix":"/"}],"expose":[{"gateway":"api","path":"/api/{*path}"}]}}' > backend/encore.service.json
+          printf '%s' '{"name":"api"}' > backend/encore.gateway.json
+          printf '%s' '{"name":"backend","private":true,"type":"module","scripts":{"start":"node src/index.ts"},"dependencies":{"@encore.dev/sdk":"^2.0.0","express":"^4.21.2"},"devDependencies":{"@types/express":"^4.17.21","@types/node":"^22.0.0","typescript":"^5.7.0"}}' > backend/package.json
+          printf '%s\n' 'import { run } from "@encore.dev/sdk";' 'import express from "express";' '' 'const app = express();' 'app.get("/health", (_req, res) => {' '  res.json({ ok: true });' '});' '' 'await run(app);' > backend/src/index.ts
+          rm -f frontend/hello.ts
+          ls -R backend
+          cat backend/encore.service.json; echo
+          cat backend/src/index.ts
+      - name: Commit migration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Encore v2 backend service and gateway" || echo "No changes"
+          git push
