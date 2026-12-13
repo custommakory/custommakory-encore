@@ -1,0 +1,38 @@
+name: Unzip Encore app
+on:
+  push:
+    paths: ["encore-app.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repo root
+        run: |
+          set -e
+          mkdir -p /tmp/extract
+          unzip -o encore-app.zip -d /tmp/extract
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/encore.app.json" ]; then
+            FOUND=$(find /tmp/extract -maxdepth 3 -name encore.app.json | head -n 1)
+            echo "Found: $FOUND"
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "Source dir: $SRC"
+          ls -la "$SRC"
+          rm -rf "$SRC/.git"
+          cp -a "$SRC"/. ./
+          rm -f encore-app.zip
+          ls -la
+          test -f encore.app.json
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Encore app from zip" || echo "No changes"
+          git push
